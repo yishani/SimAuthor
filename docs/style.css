@@ -264,6 +264,7 @@ footer { border-top: 1px solid var(--line); padding-block: 22px 36px; color: var
 .title-block { text-align: center; }
 .title-block h1 { font: 700 clamp(2.6rem, 6vw, 4rem)/1 var(--f-serif); letter-spacing: -.01em; }
 .subtitle { font: 400 clamp(1.05rem, 2vw, 1.35rem)/1.35 var(--f-serif); color: var(--b-fg); opacity: .9; margin: 12px auto 0; max-width: 40ch; }
+.authors a { color: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
 .authors { margin-top: 18px; display: flex; justify-content: center; flex-wrap: wrap; gap: 4px 20px; font-size: 1.05rem; }
 .affil { color: var(--b-muted); margin-top: 2px; font-size: .95rem; }
 .links { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
