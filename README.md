@@ -47,7 +47,7 @@ version is kept and scored.
 
 ## Get started
 
-Python 3.9 or newer, and a key for Gemini, DeepSeek or another OpenAI-compatible API.
+Python 3.10 or newer, and a key for Gemini, DeepSeek or another OpenAI-compatible API.
 
 ```bash
 git clone https://github.com/yishani/SimAuthor && cd SimAuthor
@@ -123,7 +123,11 @@ rose, but partly by pleasing the evaluator rather than by sounding more like
 aortic stenosis. Because the program is readable, this is easy to find; a
 better evaluator would prevent it (see [Your own signal or evaluator](#your-own-signal-or-evaluator)).
 
-Listen to both ends of the run:
+Listen to both ends of the run in your browser: a sample from the
+[first program](https://yishani.github.io/SimAuthor/media/readme/as_first_program.mp3)
+and from the
+[final program](https://yishani.github.io/SimAuthor/media/readme/as_final_program.mp3)
+(10 s each). Or generate your own:
 
 ```bash
 simauthor generate paper/simulators/AS/root.py -n 3 --out samples/as_first

@@ -12,7 +12,7 @@ authors = [
   { name = "Yishan Wang" }, { name = "Ran Piao" },
   { name = "Mathias Funk" }, { name = "Aaqib Saeed" },
 ]
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 # Core: enough to run released and authored simulators.
 dependencies = ["numpy>=1.24", "scipy>=1.10"]
 
