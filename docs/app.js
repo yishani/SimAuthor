@@ -670,15 +670,15 @@ function initLightbox() {
 }
 
 async function main() {
-  initLightbox(); renderTables(); renderGenCharts(); onTheme(renderGenCharts); initCopy();
+  const hasGen = !!$("#chart-held"); initLightbox(); if (hasGen) { renderTables(); renderGenCharts(); onTheme(renderGenCharts); } initCopy();
   try {
     [INDEX, GENS, CURVES] = await Promise.all(["data/index.json", "data/generations.json", "data/curves.json"].map(getJSON));
   } catch (e) {
     $("#insp-body").innerHTML = `<p class="loading">Could not load the run data (${esc(e.message)}). Serve the docs/ folder over HTTP, for example with <code>python -m http.server</code>.</p>`;
     return;
   }
-  initHero(); initLab(); initResults();
-  await pickTask(S.key);
+  if ($("#hero-task")) initHero(); if ($("#tree")) { initLab(); } if ($("#res-chart")) initResults();
+  if ($("#tree")) await pickTask(S.key);
 }
 main();
 })();

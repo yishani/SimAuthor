@@ -1,0 +1,28 @@
+name: Bug report
+description: Something in simauthor did not work as described
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: The command you ran and what you expected instead.
+      placeholder: simauthor run --condition "..." --ref ... --out ... --quick
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Output
+      description: The last lines of the output. Please remove API keys and any patient data.
+      render: text
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: "Output of: python -c \"import simauthor, sys; print(simauthor.__version__, sys.version)\""
+  - type: input
+    id: model
+    attributes:
+      label: Model
+      placeholder: gemini-3.1-pro-preview / deepseek-v4-pro / ...

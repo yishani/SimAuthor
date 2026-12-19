@@ -1,0 +1,33 @@
+name: A condition or signal I want to simulate
+description: Tell us what you would like SimAuthor to simulate, or what you tried
+labels: [condition]
+body:
+  - type: input
+    id: condition
+    attributes:
+      label: Condition
+      placeholder: e.g. mitral valve prolapse, bearing fault, asthma wheeze
+    validations:
+      required: true
+  - type: input
+    id: signal
+    attributes:
+      label: Signal
+      placeholder: e.g. heart sounds (.wav), two-lead ECG (.npy), accelerometer
+    validations:
+      required: true
+  - type: textarea
+    id: data
+    attributes:
+      label: Recordings
+      description: How many recordings you have and where they come from (a public dataset name is enough). Please do not attach patient data.
+  - type: textarea
+    id: close
+    attributes:
+      label: What would "close to real" mean?
+      description: The features that matter for this condition. This is what an evaluator would measure.
+  - type: textarea
+    id: tried
+    attributes:
+      label: What you tried (optional)
+      description: Commands, scores, the best program, what looked wrong.

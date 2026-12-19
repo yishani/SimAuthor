@@ -2,7 +2,7 @@
 """Render synthetic outputs along each task's best lineage for the project page.
 
 For the released (median-seed) run of every task, each program on the path
-root -> ... -> best is executed from ``experiments/main`` with a fixed seed.
+root -> ... -> best is executed from ``paper/main`` with a fixed seed.
 Only synthetic signals are written — no reference recording is touched.
 
 Outputs:

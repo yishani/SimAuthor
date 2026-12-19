@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build the data behind the project page (docs/data, docs/assets/visual).
 
-Maintainer script.  Most inputs ship in ``experiments/``; the refiner prompts and
+Maintainer script.  Most inputs ship in ``paper/``; the refiner prompts and
 the real-vs-generated figures come from the raw run directories, which are
 not released because they name patient recordings.  Everything written to
 ``docs/`` is scrubbed:

@@ -1,205 +1,131 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>SimAuthor</title>
-<meta name="description" content="SimAuthor: Harnessing Foundation Models for Persistent Scientific Simulator Authoring. Code, search traces and an interactive trace explorer.">
-<meta property="og:title" content="SimAuthor: Harnessing Foundation Models for Persistent Scientific Simulator Authoring">
+<title>SimAuthor: from some recordings to a simulator you can read and run</title>
+<meta name="description" content="SimAuthor has a foundation model write a scientific simulator as plain code, run it, compare its output with real recordings and revise it.">
+<meta property="og:title" content="SimAuthor: from some recordings to a simulator you can read and run">
+<meta property="og:description" content="A foundation model writes a scientific simulator as plain code, runs it, compares it with real recordings and revises it.">
 <meta property="og:url" content="https://yishani.github.io/SimAuthor/">
-<meta property="og:image" content="https://yishani.github.io/SimAuthor/assets/fig/splash.jpg">
+<meta property="og:image" content="https://yishani.github.io/SimAuthor/media/film/film_poster.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231c1f22'/%3E%3Cpath d='M4 17h5l3-8 4 15 3-11 2 4h7' fill='none' stroke='%23ffb547' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Source+Sans+3:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@1,6..72,300;1,6..72,400&display=swap">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
 
-<header class="nav">
-  <div class="wrap">
-    <a class="brand" href="#top">SimAuthor</a>
-    <nav aria-label="Sections">
-      <a href="#overview">Overview</a>
-      <a href="#explore">Explore</a>
-      <a href="#results">Results</a>
-      <a href="#citation">Citation</a>
-    </nav>
+<aside class="toc" aria-label="Contents">
+  <p>Contents</p>
+  <a href="#why">Why a simulator</a>
+  <a href="#how">How it works</a>
+  <a href="#examples">Examples</a>
+  <a href="#results">Evaluation</a>
+  <a href="#use">Use it</a>
+  <a href="#limits">Limits</a>
+  <a href="#citation">Citation</a>
+</aside>
+
+<main class="post" id="top">
+
+  <figure class="banner">
+    <video src="media/film/loop_llm.mp4" poster="media/film/loop_llm_poster.jpg" autoplay muted loop playsinline aria-label="A simulator runs again with a new seed: each run gives a new set of recordings"></video>
+  </figure>
+
+  <header class="head">
+    <blockquote class="epigraph">
+      <p>“What I cannot create, I do not understand.”</p>
+      <cite>Richard Feynman, on his blackboard in 1988</cite>
+    </blockquote>
+    <h1><img class="mark" src="assets/logo.svg" alt="">SimAuthor</h1>
+    <p class="lede">SimAuthor is a harness that lets a foundation model author scientific simulators. The model writes a simulator as code, and SimAuthor keeps revising it against a few dozen real recordings. The result is a program you can read and run.</p>
+    <p class="authors"><a href="https://yishani.github.io/">Yishan Wang</a>, Ran Piao, <a href="https://mathias-funk.com/">Mathias Funk</a>, <a href="https://aqibsaeed.github.io/">Aaqib Saeed</a><br><span>Eindhoven University of Technology</span></p>
+    <p class="links">
+      <a class="btn" href="https://openreview.net/forum?id=qxPLi2aZH7">Paper</a>
+      <a class="btn" href="https://github.com/yishani/SimAuthor">Code</a>
+      <a class="btn" data-contact href="#use">Contact</a>
+    </p>
+  </header>
+
+  <figure class="fig">
+    <video class="auto" src="media/film/simauthor_film.mp4" poster="media/film/film_poster.jpg" muted loop playsinline preload="none"></video>
+  </figure>
+
+  <h2 id="why">Why a simulator</h2>
+  <p>Scientists explain a signal by proposing a mechanism that could produce it. A simulator is that mechanism written so that it runs: from its assumptions, it generates new signals. Such simulators are either built by experts, one phenomenon at a time, or replaced by learned generators that reproduce data without stating how it arises. Foundation models know a great deal of science and write code well, which makes a third route possible: the model writes the simulator, and real observations correct it.</p>
+  <p>A simulator cannot be checked like most programs. Program-search systems such as <a href="https://www.nature.com/articles/s41586-023-06924-6">FunSearch</a>, <a href="https://deepmind.google/discover/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/">AlphaEvolve</a> and Google's <a href="https://arxiv.org/abs/2509.06503">system for scientific software</a> improve code against an objective that defines success. A simulator has none: there is no single correct program and no test for realism, only a comparison, as a distribution, with limited observations. We study this setting on biomedical signals, where both the need and the difficulty are concrete: recordings of rare conditions are scarce and hard to share (PTB-XL has 118 long-QT ECGs among 21,837), and dedicated simulators such as <a href="https://physionet.org/content/ecgsyn/1.0.0/">ECGSYN</a> exist for only some conditions.</p>
+
+  <h3>Why code</h3>
+  <p>In SimAuthor, code is where the model's knowledge meets the data. What the model knows about a condition becomes explicit assumptions in a program: which waves occur, what differs between patients, where the noise comes from. When the output disagrees with the recordings, the report says which properties differ, and the next edit changes the part of the program responsible. Because the program persists from one edit to the next, these changes accumulate: 86.1% of the score improvement along the final lineages came from changes to the program's structure rather than to its parameters.</p>
+  <p>The same representation served heart sounds, lung sounds, PPG and ECG; only the evaluator changed. Others have used code to represent images, text and sound together (<a href="https://github.com/QwenLM/Qwen-SVG">Qwen-SVG</a>). And because the result is a program, its assumptions, and any shortcuts it takes, are open to whoever reads it.</p>
+
+  <h2 id="how">How it works</h2>
+  <figure class="fig">
+    <video src="media/film/harness.mp4" poster="media/film/harness_poster.jpg" controls playsinline preload="none"></video>
+  </figure>
+  <p>SimAuthor keeps a growing tree of simulators. Each round it picks one, shows the model how its output differs from the recordings, and asks for one focused edit; the new version is run, scored and kept. Five parts make this work:</p>
+  <ul class="parts">
+    <li><b>Blueprint</b> the model's own notes on the condition, written once before the search.</li>
+    <li><b>Evaluator</b> a score of how close the output is, and a report of what differs.</li>
+    <li><b>Search tree</b> every version is kept; the next one to revise is chosen by score.</li>
+    <li><b>Refiner</b> the model makes one focused edit, guided by the report.</li>
+    <li><b>Mechanism library</b> edits that helped are named and offered to later edits.</li>
+  </ul>
+
+  <h2 id="examples">Examples</h2>
+  <p>Six conditions across heart sounds, lung sounds, PPG and ECG. Select one to read the program SimAuthor wrote for it.</p>
+  <div class="cards" id="cards"></div>
+  <pre class="sim-code" id="sim-code"><code></code></pre>
+
+
+
+  <h2 id="results">Evaluation</h2>
+  <p>The evaluator is the only thing SimAuthor optimises: whatever it measures, the model will chase, and whatever it misses, the model will not fix. Ours rewards <i>distribution match</i>, how closely the set of simulated signals overlaps the set of real recordings. It is a simple, general choice, and also what most limits the simulators. Richer evaluators could reward clinical features, physiological constraints or mechanism itself, for example the response to an intervention. The evaluator is a separate file, so changing what SimAuthor aims for does not mean changing SimAuthor. Full results are in the <a href="https://openreview.net/forum?id=qxPLi2aZH7">paper</a>.</p>
+
+  <h3>Intrinsic: does it reach a better score?</h3>
+  <p>With 100 attempts per run and three seeds, SimAuthor reaches the best final score on five of six tasks; on AF, a textual-strategy baseline is higher. Against score-only search, which revisits programs by the same rule but shows the model only the score, it is higher on all six, so the gain comes from what the model is shown. It uses about 3.8 times the tokens of 100 independent samples, yet 380 token-matched samples still fall short.</p>
+  <div class="curves" id="curves"></div>
+  <p class="cap">Best score so far over 100 attempts, median of three seeds. Score-only search chooses programs the same way but shows the model only the score.</p>
+  <p>The gains hold beyond the search. On recordings never used in it, from other patients or other datasets, every final simulator beats its first program, and the median run beats the best of 100 independent samples on all six tasks. Rescored by pretrained encoders the search never saw (OPERA for audio, PaPaGei for PPG), it beats independent sampling on all four tasks where this applies and is best on three. On clinical features no evaluator computes, its long-QT and AF signals reach values comparable to those of expert-built simulators (ECGSYN, and the PhysioNet ECG–PPG simulator), without condition-specific design.</p>
+
+  <h3>Extrinsic: are the signals useful?</h3>
+  <p>For the two ECG conditions, a classifier is trained on real ECGs, then again with 300 simulated patients added. On data from another hospital, AUPRC rises from 0.63 to 0.75 for long QT and from 0.69 to 0.80 for WPW, more than with conventional or tuned augmentation, while results on the same hospital's data are preserved. The classifier and the search share the same ECG encoder, so this shows task-aligned usefulness, not independence from the evaluator or clinical validity.</p>
+
+  <h2 id="use">Use it on your problem</h2>
+  <p>The code is open. To author a simulator for your own condition, you need four things:</p>
+  <div class="needs">
+    <div><b>Recordings</b><span>A few dozen of one condition. They are only compared with, never trained on.</span></div>
+    <div><b>An evaluator</b><span>What “close to real” means for your signal. Audio is built in; anything else is one Python file.</span></div>
+    <div><b>A model</b><span>Gemini, DeepSeek or any OpenAI-compatible API. No training, no GPU.</span></div>
+    <div><b>Your starting point <i>(optional)</i></b><span>Your notes on the condition, or an existing simulator to improve.</span></div>
   </div>
-</header>
+  <p>We are looking for researchers with signals and conditions to try it on, in medicine and beyond.</p>
+  <p class="links cta-links">
+    <a class="btn" href="https://github.com/yishani/SimAuthor">Explore the code</a>
+    <a class="btn primary" data-contact href="#use">Contact us</a>
+  </p>
 
-<main id="top">
-  <section class="band">
-    <div class="wrap">
-      <div class="title-block">
-        <h1>SimAuthor</h1>
-        <p class="subtitle">Harnessing Foundation Models for Persistent Scientific Simulator Authoring</p>
-        <p class="authors"><span><a href="https://yishani.github.io/">Yishan Wang</a></span><span>Ran Piao</span><span>Mathias Funk</span><span>Aaqib Saeed</span></p>
-        <p class="affil">Eindhoven University of Technology</p>
-        <p class="links">
-          <a class="btn" href="https://arxiv.org/abs/2610.06257">Paper</a>
-          <a class="btn" href="https://github.com/yishani/SimAuthor">Code</a>
-          <a class="btn" href="#citation">BibTeX</a>
-        </p>
-      </div>
-      <div class="scopes" aria-label="A real recording, the root simulator output and the authored simulator output">
-        <figure class="scope real">
-          <div class="scope-top"><i class="dot"></i><span class="scope-name" id="real-name">Real recording</span></div>
-          <canvas class="scope-mel" id="real-mel" aria-label="Mel spectrogram of the real recording"></canvas>
-          <canvas class="scope-trace" id="real-trace" aria-hidden="true"></canvas>
-          <div class="scope-bot"><span>search set</span><span class="read">reference</span></div>
-        </figure>
-        <figure class="scope sim">
-          <div class="scope-top"><i class="dot"></i><span class="scope-name">Root program S(0)</span>
-            <button class="scope-play" data-play="root" aria-label="Play the root program output">Play</button></div>
-          <canvas class="scope-mel" id="root-mel" aria-label="Mel spectrogram of the root simulator output"></canvas>
-          <canvas class="scope-trace" id="root-trace" aria-hidden="true"></canvas>
-          <div class="scope-bot"><span>zero-shot</span><span class="read num" id="root-read"></span></div>
-        </figure>
-        <figure class="scope sim">
-          <div class="scope-top"><i class="dot"></i><span class="scope-name" id="best-name">Authored program</span>
-            <button class="scope-play" data-play="authored" aria-label="Play the authored program output">Play</button></div>
-          <canvas class="scope-mel" id="best-mel" aria-label="Mel spectrogram of the authored simulator output"></canvas>
-          <canvas class="scope-trace" id="best-trace" aria-hidden="true"></canvas>
-          <div class="scope-bot"><span>after 100 attempts</span><span class="read num" id="best-read"></span></div>
-        </figure>
-      </div>
-      <div class="hero-foot">
-        <span class="seg" id="hero-task" role="group" aria-label="Task"></span>
-        <span class="seg" id="hero-ex" role="group" aria-label="Candidate"></span>
-        <p class="band-cap" id="hero-cap"></p>
-      </div>
-    </div>
-  </section>
+  <h2 id="limits">Limits</h2>
+  <p>A high score means the simulated and real distributions agree; it does not establish physiological fidelity. The model can only fix what the evaluator shows, and some programs reach a better score by a shortcut, which, because every program is readable, can be found. The programs are also largely phenomenological: none of the 1,812 written in the main runs integrates differential equations. All data are public, de-identified research datasets, no recordings are redistributed, and we make no clinical claims.</p>
 
-  <section class="block wrap" id="overview">
-    <h2>Overview</h2>
-    <div class="split" id="abstract">
-    <div class="split-text">
-      <p>A scientific simulator is a program that encodes how mechanisms generate an observable signal. With no exact test of correctness, it has to be revised against a few real recordings. SimAuthor keeps every simulator it writes, chooses what to revise by score and how to revise from a discrepancy report, and reuses edits that worked.</p>
-      <p>On six biomedical tasks it beats score-only search on all six and reaches the best final score on five. Most of the gain is structural: 111 of 138 audited revisions change program structure, accounting for 86.1% of the signed improvement.</p>
-    </div>
-    <figure class="split-fig">
-      <img src="assets/fig/splash.jpg" alt="Overview: LLM prior, zero-shot simulator, authoring loop and authored simulator for COPD." loading="lazy" width="1800" height="777">
-      <figcaption><b>Figure 1.</b> SimAuthor turns LLM prior knowledge into executable simulator code when exact verification is unavailable and feedback comes only from scarce real data.</figcaption>
-    </figure>
-    </div>
-
-    <div class="split reverse" id="method">
-    <figure class="split-fig">
-      <img src="assets/fig/harness.jpg" alt="The SimAuthor authoring harness" loading="lazy" width="1800" height="563">
-      <figcaption><b>Figure 2.</b> A search orchestrator selects simulator candidates based on numerical scores, while the refiner updates them using the scientific blueprint, discrepancy report, and mechanism library.</figcaption>
-    </figure>
-    <div class="split-text">
-      <h3>Method</h3>
-      <ol class="steps">
-        <li><b>Evaluate</b> each program against the real recordings, giving a score and a discrepancy report.</li>
-        <li><b>Select</b> a parent by score with flat PUCT.</li>
-        <li><b>Refine</b> it with one focused edit, guided by its report, a scientific blueprint and recent mechanisms.</li>
-        <li><b>Accumulate</b> improving edits as reusable mechanisms.</li>
-      </ol>
-    </div>
-    </div>
-
-  </section>
-
-  <section class="block wrap" id="explore">
-    <h2>Explore</h2>
-    <p class="prose">Drag the slider to replay a 100-attempt run program by program. Select any program in the tree to see its code change, the feedback it received and the context the refiner was given; the diagram highlights the part of the harness behind each tab.</p>
-
-    <div class="tool">
-      <div class="tool-bar">
-        <span class="seg" id="task-tabs" role="tablist" aria-label="Task"></span>
-      </div>
-      <div class="transport">
-        <button class="icon-btn" id="btn-prev" aria-label="Previous program"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 5v14L7 12z"/></svg></button>
-        <input type="range" id="step" min="0" max="100" value="0" aria-label="Archived program">
-        <button class="icon-btn" id="btn-next" aria-label="Next program"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5v14l11-7z"/></svg></button>
-      </div>
-      <p class="status" id="status" aria-live="polite"></p>
-
-      <div class="lab-grid">
-        <div class="lab-left">
-          <div class="sub-panel">
-            <div class="sub-head"><span>Harness</span><span class="muted" id="phase-label"></span></div>
-            <svg id="diagram" viewBox="0 0 640 250" role="img" aria-label="The SimAuthor loop"></svg>
-          </div>
-          <div class="sub-panel">
-            <div class="sub-head"><span>Search tree</span><span class="muted" id="tree-count"></span></div>
-            <div class="tree-wrap" id="tree"></div>
-            <div class="legend-row"><span>Score</span><span class="ramp"></span><span id="ramp-lo"></span>–<span id="ramp-hi"></span><span><i class="sw"></i>lineage of the best program</span></div>
-          </div>
-        </div>
-        <aside class="sub-panel inspector" aria-label="Program inspector">
-          <div class="insp-head" id="insp-head"></div>
-          <div class="subtabs" role="tablist" id="insp-tabs">
-            <button class="subtab" role="tab" data-tab="change" aria-selected="true">Code change</button>
-            <button class="subtab" role="tab" data-tab="feedback" aria-selected="false">Evaluator feedback</button>
-            <button class="subtab" role="tab" data-tab="context" aria-selected="false">Refiner context</button>
-            <button class="subtab" role="tab" data-tab="code" aria-selected="false">Program</button>
-          </div>
-          <div class="insp-body" id="insp-body"><p class="muted">Loading the run…</p></div>
-        </aside>
-      </div>
-    </div>
-    <p class="tool-note">Shown for each task: the seed whose best program appears latest (VSD and COPD seed 1, AS seed 2, AF seed 1, LQT and WPW seed 3).</p>
-
-  </section>
-
-  <section class="block wrap" id="results">
-    <h2>Results</h2>
-    <h3 id="performance">Search performance</h3>
-    <p class="prose">Best-so-far search score over 100 authoring attempts, recomputed from the released runs. Lines show the median-seed run and shading spans three seeds; Sampling is a single pool in fixed proposal order. PUCT score search uses the same selection rule as SimAuthor but gives the refiner only the score, so the gap reflects what the refiner is shown rather than how candidates are chosen. SimAuthor uses about 3.8× the tokens of best-of-100 sampling; a token-matched best-of-380 still falls short on all six tasks.</p>
-    <div class="tool">
-      <div class="tool-bar"><span class="seg" id="res-tabs" role="tablist" aria-label="Task"></span></div>
-      <div class="series-legend" id="series-legend"></div>
-      <div id="res-chart" class="pad" style="position:relative"></div>
-    </div>
-    <h3 id="generalization">Generalization</h3>
-    <p class="prose">Each test changes one thing relative to search: the recordings, the evaluator, or what the simulator is used for. Every test covers all tasks to which it applies.</p>
-    <div class="gen-grid">
-      <article class="gen-card">
-        <h3>New recordings</h3>
-        <p class="scope-line">All six tasks</p>
-        <p class="tcap">The search evaluator on held-out recordings: patient-disjoint for VSD and AS, external datasets for the other four. Median of three seeds.</p>
-        <div class="gen-chart" id="chart-held"></div>
-        <details class="tbl"><summary>Table</summary><div class="table-scroll"><table class="paper" id="table-held"></table></div></details>
-      </article>
-      <article class="gen-card">
-        <h3>New evaluator</h3>
-        <p class="scope-line">Audio and PPG tasks · ECG search already uses ECGFounder</p>
-        <p class="tcap">The program chosen by the search score, re-scored with encoders never used during search: OPERA-CE for audio, PaPaGei for PPG.</p>
-        <div class="gen-chart" id="chart-rep"></div>
-        <details class="tbl"><summary>Table</summary><div class="table-scroll"><table class="paper" id="table-rep"></table></div></details>
-      </article>
-      <article class="gen-card">
-        <h3>Downstream utility</h3>
-        <p class="scope-line">ECG tasks · labelled PTB-XL and Chapman cohorts</p>
-        <p class="tcap">AUPRC of a linear probe on frozen ECGFounder features after adding 300 synthetic positives. ID: PTB-XL; OOD: Chapman–Shaoxing. Probe and search share ECGFounder.</p>
-        <div class="gen-chart" id="chart-down"></div>
-        <details class="tbl"><summary>Table</summary><div class="table-scroll"><table class="paper" id="table-down"></table></div></details>
-      </article>
-    </div>
-  </section>
-
-  <section class="block wrap" id="citation">
-    <h2>Citation</h2>
-<pre class="term"><button class="copy">Copy</button>@article{wang2026simauthor,
-  title   = {{SimAuthor}: Harnessing Foundation Models for Persistent Scientific Simulator Authoring},
-  author  = {Wang, Yishan and Piao, Ran and Funk, Mathias and Saeed, Aaqib},
-  journal = {arXiv preprint arXiv:2610.06257},
-  year    = {2026}
+  <h2 id="citation">Citation</h2>
+<pre class="term">@inproceedings{wang2027simauthor,
+  title     = {{SimAuthor}: Harnessing Foundation Models for Persistent Scientific Simulator Authoring},
+  author    = {Wang, Yishan and Piao, Ran and Funk, Mathias and Saeed, Aaqib},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2027},
+  url       = {https://openreview.net/forum?id=qxPLi2aZH7}
 }</pre>
-    <h3>Scope</h3>
-    <p class="prose">Search scores measure agreement between simulated and real signal distributions. They do not establish physiological or mechanistic fidelity, and the model can only correct discrepancies the evaluator exposes. All data are public, de-identified research datasets used under their original licences; no recordings are redistributed. We make no diagnostic or clinical claims.</p>
-  </section>
 </main>
-
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/python.min.js"></script>
 <script src="app.js"></script>
+<script src="site.js"></script>
 </body>
 </html>
