@@ -231,4 +231,7 @@ details.more .tool { --full-w: min(1080px, calc(100vw - 32px)); width: var(--ful
 .whyfigs .sig path.w.fill { fill: #94a3b8; stroke: none; }
 .whyfigs figcaption { font-size: .76rem; line-height: 1.4; margin-top: 6px; }
 .whyfigs figcaption b { color: var(--fg-2); font-weight: 600; }
+.whyfigs path.w.beat { fill: var(--fg-2); stroke: none; }
+.whyfigs .beat-l { position: relative; height: 14px; margin-top: 2px; }
+.whyfigs .beat-l span { position: absolute; transform: translateX(-50%); font-family: var(--f-mono); font-size: .62rem; color: var(--muted); }
 @media (max-width: 640px) { .whyfigs { grid-template-columns: 1fr; } }
