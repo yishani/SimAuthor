@@ -19,8 +19,8 @@ a:hover { text-decoration: underline; }
 .post ul, .post ol { padding-left: 1.3em; }
 .post li { margin-bottom: 6px; }
 h1, h2, h3 { font-family: var(--f-sans); color: var(--fg); letter-spacing: -.01em; }
-h2 { font-size: 1.6rem; font-weight: 500; margin: 88px 0 16px; }
-h3 { font-size: 1.15rem; font-weight: 600; margin: 36px 0 10px; }
+h2 { font-size: 2.05rem; font-weight: 600; letter-spacing: -.02em; line-height: 1.15; margin: 96px 0 18px; }
+h3 { font-size: 1.02rem; font-weight: 600; color: var(--fg-2); margin: 34px 0 8px; }
 .wide { --full-w: min(1080px, calc(100vw - 32px)); width: var(--full-w); max-width: none; margin-left: calc((100% - var(--full-w)) / 2); }
 .fig { margin: 28px 0; }
 .fig img, .fig video { width: 100%; display: block; border-radius: 8px; }
