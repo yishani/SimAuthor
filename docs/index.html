@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@1,6..72,300;1,6..72,400&display=swap">
 <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="site.css?v=13">
+<link rel="stylesheet" href="site.css?v=16">
 </head>
 <body>
 
@@ -121,6 +121,9 @@
 
   <h3>Extrinsic: are the signals useful?</h3>
   <p>For the two ECG conditions, a classifier is trained on real ECGs, then again with 300 simulated patients added. On data from another hospital, AUPRC rises from 0.63 to 0.75 for long QT and from 0.69 to 0.80 for WPW, more than with conventional or tuned augmentation, while results on the same hospital's data are preserved. The classifier and the search share the same ECG encoder, so this shows task-aligned usefulness, not independence from the evaluator or clinical validity.</p>
+  <figure class="fig auprcfig"><svg class="auprc" viewBox="0 0 900 160" role="img" aria-label="Out-of-distribution AUPRC for long QT and WPW"><text class="lab" x="0" y="44">Real ECGs only</text><text class="lab" x="0" y="72">+ conventional augmentation</text><text class="lab" x="0" y="100">+ tuned augmentation</text><text class="lab sa" x="0" y="128">+ SimAuthor signals</text><text class="ttl" x="200" y="14">Long QT</text><line class="grid" x1="200.0" x2="200.0" y1="24" y2="140"/><text class="tick" x="200.0" y="154" text-anchor="middle">0.6</text><line class="grid" x1="320.0" x2="320.0" y1="24" y2="140"/><text class="tick" x="320.0" y="154" text-anchor="middle">0.7</text><line class="grid" x1="440.0" x2="440.0" y1="24" y2="140"/><text class="tick" x="440.0" y="154" text-anchor="middle">0.8</text><line class="stem" x1="200.0" x2="239.6" y1="40" y2="40"/><circle class="o" cx="239.6" cy="40" r="5"/><text class="val" x="248.6" y="44">0.63</text><line class="stem" x1="200.0" x2="261.2" y1="68" y2="68"/><circle class="o" cx="261.2" cy="68" r="5"/><text class="val" x="270.2" y="72">0.65</text><line class="stem" x1="200.0" x2="346.4" y1="96" y2="96"/><circle class="o" cx="346.4" cy="96" r="5"/><text class="val" x="355.4" y="100">0.72</text><line class="stem sa" x1="200.0" x2="376.4" y1="124" y2="124"/><circle class="sa" cx="376.4" cy="124" r="5"/><text class="val" x="385.4" y="128">0.75</text><text class="ttl" x="560" y="14">WPW</text><line class="grid" x1="560.0" x2="560.0" y1="24" y2="140"/><text class="tick" x="560.0" y="154" text-anchor="middle">0.6</text><line class="grid" x1="680.0" x2="680.0" y1="24" y2="140"/><text class="tick" x="680.0" y="154" text-anchor="middle">0.7</text><line class="grid" x1="800.0" x2="800.0" y1="24" y2="140"/><text class="tick" x="800.0" y="154" text-anchor="middle">0.8</text><line class="stem" x1="560.0" x2="669.2" y1="40" y2="40"/><circle class="o" cx="669.2" cy="40" r="5"/><text class="val" x="678.2" y="44">0.69</text><line class="stem" x1="560.0" x2="717.2" y1="68" y2="68"/><circle class="o" cx="717.2" cy="68" r="5"/><text class="val" x="726.2" y="72">0.73</text><line class="stem" x1="560.0" x2="711.2" y1="96" y2="96"/><circle class="o" cx="711.2" cy="96" r="5"/><text class="val" x="720.2" y="100">0.73</text><line class="stem sa" x1="560.0" x2="804.8" y1="124" y2="124"/><circle class="sa" cx="804.8" cy="124" r="5"/><text class="val" x="813.8" y="128">0.80</text></svg>
+    <figcaption>AUPRC on data from another hospital (Chapman–Shaoxing) after adding 300 examples to the training set; augmented arms are the median of 10 draws.</figcaption>
+  </figure>
 
   <h2 id="use">Use it on your problem</h2>
   <p>No training, no GPU. You need four things:</p>
