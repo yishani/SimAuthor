@@ -269,16 +269,6 @@ table.lim td:last-child { font-family: var(--f-mono); }
 /* discussion */
 .giscus-wrap { margin: 14px 0 8px; min-height: 120px; }
 
-/* search tree on the run page */
-.treefig svg { width: 100%; height: auto; display: block; }
-.tree .grid { stroke: var(--line); stroke-width: 1; }
-.tree .tick { font: 10px var(--f-mono); fill: var(--muted); }
-.tree .e line { stroke: #cbd5e1; stroke-width: .8; }
-.tree .d circle { fill: #94a3b8; }
-.tree .le line { stroke: var(--accent); stroke-width: 2; }
-.tree .ld circle { fill: var(--accent); stroke: #fff; stroke-width: 1.2; }
-.tree circle:hover { fill: var(--fg); }
-
 /* downstream AUPRC */
 .auprcfig svg { width: 100%; height: auto; display: block; }
 .auprc .grid { stroke: var(--line); }
@@ -291,3 +281,25 @@ table.lim td:last-child { font-family: var(--f-mono); }
 .auprc circle.o { fill: #94a3b8; }
 .auprc circle.sa { fill: var(--accent); }
 .auprc .val { font: 13px var(--f-mono); fill: var(--fg-2); }
+
+/* long QT stepper (from the guest lecture) */
+.lqt svg.tree { width: 100%; height: auto; display: block; }
+.lqt .tree .dot { fill: #ccc; } .lqt .tree .edge { stroke: #e2e2e2; stroke-width: 1; }
+.lqt .tree .lin { stroke: var(--fg); stroke-width: 2.5; } .lqt .tree .lin-dot { fill: var(--fg); }
+.lqt .tree .cur { fill: #fff; stroke: var(--fg); stroke-width: 3; } .lqt .tree .ax { stroke: #bbb; stroke-width: 1; }
+.lqt .tree text { font-size: 17px; fill: #999; font-family: var(--f-mono); }
+.lqt .tree line.ghost { stroke: #f1f3f6; stroke-width: 1; } .lqt .tree circle.ghost { fill: #e9edf2; }
+.lqt-nav { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px; margin: 10px 0 14px; }
+.lqt-nav .btn:disabled { opacity: .35; cursor: default; }
+.lqt .step-head { font-weight: 600; font-size: 1rem; text-align: center; }
+.lqt .tree-bottom { display: grid; grid-template-columns: 1fr 1.7fr 1fr; gap: 16px; min-height: 210px; }
+.lqt .tcard { border-top: 2px solid var(--fg); padding-top: 8px; font-size: .86rem; line-height: 1.4; overflow: hidden; }
+.lqt .tcard .k { display: block; font-size: .74rem; color: var(--muted); margin-bottom: 6px; text-transform: uppercase; letter-spacing: .05em; }
+.lqt .tcard .t, .lqt .tcard .et { font-weight: 600; margin-bottom: 4px; }
+.lqt svg.fb { width: 100%; height: auto; display: block; margin-top: 4px; } .lqt svg.fb text { font-size: 13px; }
+.lqt pre.code { font-family: var(--f-mono); font-size: .68rem; line-height: 1.5; white-space: pre-wrap; margin: 0; background: none; padding: 0; }
+.lqt pre.code span { display: block; padding: 1px 4px; border-radius: 3px; }
+.lqt pre.code .del { color: #999; text-decoration: line-through; } .lqt pre.code .add { color: var(--fg); background: #f0f0f0; font-weight: 600; } .lqt pre.code .ctx { color: #777; }
+.lqt .libs span { display: block; font-size: .8rem; color: #888; padding: 2px 0; } .lqt .libs span.new { color: var(--fg); font-weight: 600; } .lqt .libs span.new::before { content: "+ "; }
+.lqt .muted { color: var(--muted); }
+@media (max-width: 640px) { .lqt .tree-bottom { grid-template-columns: 1fr; } }
