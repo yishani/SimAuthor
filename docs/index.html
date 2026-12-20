@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@1,6..72,300;1,6..72,400&display=swap">
 <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="site.css?v=18">
+<link rel="stylesheet" href="site.css?v=19">
 </head>
 <body>
 
@@ -52,15 +52,14 @@
   </header>
 
   <figure class="fig">
-    <video class="auto" src="media/film/simauthor_film.mp4" poster="media/film/film_poster.jpg" muted loop playsinline preload="none"></video>
+    <video class="auto" src="media/film/simauthor_film_body.mp4" poster="media/film/film_body_poster.jpg" muted loop playsinline preload="none"></video>
   </figure>
 
   <h2 id="why">Why a simulator</h2>
-  <p>Scientists explain a signal by proposing a mechanism that could produce it. A simulator is that mechanism written so that it runs: from its assumptions, it generates new signals. Such simulators are either built by experts, one phenomenon at a time, or replaced by learned generators that reproduce data without stating how it arises. Foundation models know a great deal of science and write code well, which makes a third route possible: the model writes the simulator, and real observations correct it.</p>
-  <p>A simulator cannot be checked like most programs. Program-search systems such as <a href="https://www.nature.com/articles/s41586-023-06924-6">FunSearch</a>, <a href="https://deepmind.google/discover/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/">AlphaEvolve</a> and Google's <a href="https://arxiv.org/abs/2509.06503">system for scientific software</a> improve code against an objective that defines success. A simulator has none: there is no single correct program and no test for realism, only a comparison, as a distribution, with limited observations. We study this setting on biomedical signals, where both the need and the difficulty are concrete: recordings of rare conditions are scarce and hard to share (PTB-XL has 118 long-QT ECGs among 21,837), and dedicated simulators such as <a href="https://physionet.org/content/ecgsyn/1.0.0/">ECGSYN</a> exist for only some conditions.</p>
+  <p>Scientists explain a signal by proposing a mechanism that could produce it; a simulator is that proposal written so it runs. Today simulators are hand-built by experts, one condition at a time, or replaced by learned generators that copy data without saying how it arises. Foundation models know a great deal of science and write code well, which opens a third route. It is harder than most code search: no test defines a correct simulator, only a comparison with a limited set of recordings. Biosignals make this concrete: recordings of rare conditions are scarce (PTB-XL has 118 long-QT ECGs among 21,837).</p>
 
   <h3>Why code</h3>
-  <p>Code is becoming a common medium for what models produce, from images, text and sound (<a href="https://github.com/QwenLM/Qwen-SVG">Qwen-SVG</a>) to scientific equations (<a href="https://arxiv.org/abs/2404.18400">LLM-SR</a>). For a simulator it is a natural fit: it runs, so a hypothesis produces signals that can be compared with data, and it reads, so the hypothesis can be inspected. In SimAuthor, code is where the model's knowledge meets the data. What the model knows about a condition becomes explicit assumptions in a program: which waves occur, what differs between patients, where the noise comes from. When the output disagrees with the recordings, the report says which properties differ, and the next edit changes the part of the program responsible. Because the program persists, these changes accumulate: 86.1% of the score improvement along the final lineages came from changes to the program's structure rather than to its parameters. The same representation served heart sounds, lung sounds, PPG and ECG; only the evaluator changed.</p>
+  <p>Code is becoming a common medium for what models produce, from images, text and sound (<a href="https://github.com/QwenLM/Qwen-SVG">Qwen-SVG</a>) to scientific equations (<a href="https://arxiv.org/abs/2404.18400">LLM-SR</a>). For a simulator it is a natural fit: it runs, so a hypothesis produces signals that can be compared with data, and it reads, so the hypothesis can be inspected. In SimAuthor, code is where the model's knowledge meets the data. What the model knows about a condition becomes explicit assumptions in a program: which waves occur, what differs between patients, where the noise comes from. When the output disagrees with the recordings, the report says which properties differ, and the next edit changes the part of the program responsible. Because the program persists, each edit builds on the last, and most of the progress is in how the program is built: 86.1% of the score improvement on the paths to the best programs came from changes to the program's structure rather than to its parameters. The same representation served heart sounds, lung sounds, PPG and ECG; only the evaluator changed.</p>
   <div class="whyfigs">
     <figure>
       <div class="panel">
@@ -76,7 +75,7 @@
         <div class="arrow" aria-hidden="true">↓</div>
         <code>qtc = np.random.uniform(0.46, 0.60)</code>
       </div>
-      <figcaption><b>Knowledge becomes code.</b> The model's notes on long QT, and the line it wrote.</figcaption>
+      <figcaption><b>Knowledge becomes code.</b> The model's notes on long QT, and a line of the final simulator.</figcaption>
     </figure>
     <figure>
       <div class="panel sigs">
@@ -101,7 +100,7 @@
     <li><b>Refiner</b> the model makes one focused edit, guided by the report.</li>
     <li><b>Mechanism library</b> edits that helped are named and offered to later edits.</li>
   </ul>
-  <p><a href="run-as.html">See one real run step by step →</a></p>
+  <p><a href="run-as.html">See two real runs step by step →</a></p>
 
   <h2 id="examples">Examples</h2>
   <p>Six conditions across heart sounds, lung sounds, PPG and ECG. Select one to read the program SimAuthor wrote for it.</p>
@@ -114,10 +113,10 @@
   <p>The evaluator is the only thing SimAuthor optimises: whatever it measures, the model will chase, and whatever it misses, the model will not fix. Ours rewards <i>distribution match</i>, how closely the set of simulated signals overlaps the set of real recordings. It is a simple, general choice, and also what most limits the simulators. Richer evaluators could reward clinical features, physiological constraints or mechanism itself, for example the response to an intervention. The evaluator is a separate file, so changing what SimAuthor aims for does not mean changing SimAuthor. Full results are in the <a href="https://arxiv.org/abs/2610.06257">paper</a>.</p>
 
   <h3>Intrinsic: does it reach a better score?</h3>
-  <p>With 100 attempts per run and three seeds, SimAuthor reaches the best final score on five of six tasks; on AF, a textual-strategy baseline is higher. Against score-only search, which revisits programs by the same rule but shows the model only the score, it is higher on all six, so the gain comes from what the model is shown. It uses about 3.8 times the tokens of 100 independent samples, yet 380 token-matched samples still fall short.</p>
+  <p>With 100 attempts per run and three seeds, SimAuthor reaches the best final score on five of six tasks; on AF, a baseline that searches over written strategies instead of programs is higher. Against score-only search, which revisits programs by the same rule but shows the model only the score, it is higher on all six, so the gain comes from what the model is shown. It uses about 3.8 times the tokens of 100 independent samples, yet 380 token-matched samples still fall short.</p>
   <div class="curves" id="curves"></div>
   <p class="cap">Best score so far over 100 attempts, median of three seeds. Score-only search chooses programs the same way but shows the model only the score.</p>
-  <p>The gains hold beyond the search. On recordings never used in it, from other patients or other datasets, every final simulator beats its first program, and the median run beats the best of 100 independent samples on all six tasks. Rescored by pretrained encoders the search never saw (OPERA for audio, PaPaGei for PPG), it beats independent sampling on all four tasks where this applies and is best on three. On clinical features no evaluator computes, its long-QT and AF signals reach values comparable to those of expert-built simulators (ECGSYN, and the PhysioNet ECG–PPG simulator), without condition-specific design.</p>
+  <p>The gains hold beyond the search. On recordings never used in it, from other patients or other datasets, every final simulator beats its first program, and the median run beats the best of 100 independent samples on all six tasks. Rescored by pretrained encoders the search never saw (OPERA for audio, PaPaGei for PPG), it beats independent sampling on all four tasks where this applies and is the best of all methods on three. On clinical features no evaluator computes, its long-QT and AF signals reach values comparable to those of expert-built simulators (ECGSYN, and the PhysioNet ECG–PPG simulator), without condition-specific design.</p>
 
   <h3>Extrinsic: are the signals useful?</h3>
   <p>For the two ECG conditions, a classifier is trained on real ECGs, then again with 300 simulated patients added. On data from another hospital, AUPRC rises from 0.63 to 0.75 for long QT and from 0.69 to 0.80 for WPW, more than with conventional or tuned augmentation, while results on the same hospital's data are preserved. The classifier and the search share the same ECG encoder, so this shows task-aligned usefulness, not independence from the evaluator or clinical validity.</p>
@@ -128,11 +127,12 @@
   <h2 id="use">Use it on your problem</h2>
   <p>No training, no GPU. You need four things:</p>
   <div class="needs">
-    <div><b>Recordings</b><span>A few dozen of one condition. They are only compared with, never trained on.</span></div>
+    <div><b>Recordings</b><span>A few dozen of one condition, never trained on. With a vision model, spectrograms of three are sent to the model provider.</span></div>
     <div><b>An evaluator</b><span>What “close to real” means for your signal. Audio is built in; anything else is one Python file.</span></div>
     <div><b>A model</b><span>Gemini, DeepSeek or any OpenAI-compatible API.</span></div>
     <div><b>Your starting point <i>(optional)</i></b><span>Your notes on the condition, or an existing simulator to improve.</span></div>
   </div>
+  <p>A 100-attempt run makes about 106 model calls and uses about 0.9 million tokens, not counting figures. What would you like to simulate? <a data-contact href="#use">Get in touch</a> or <a href="limits.html#discussion">leave a comment</a>.</p>
   <p class="links cta-links">
     <a class="btn primary" href="https://github.com/yishani/SimAuthor">Explore the code</a>
   </p>
@@ -141,7 +141,7 @@
   <p>A high score means the simulated and real distributions agree; it does not establish physiological fidelity. The model can only fix what the evaluator shows, and some programs reach a better score by a shortcut, which, because every program is readable, can be found. The programs are also largely phenomenological: none of the 1,812 written in the main runs integrates differential equations. All data are public, de-identified research datasets, no recordings are redistributed, and we make no clinical claims. <a href="limits.html">More on the limits and open questions →</a></p>
 
   <h2 id="citation">Citation</h2>
-<pre class="term">@inproceedings{wang2027simauthor,
+<pre class="term cite">@inproceedings{wang2027simauthor,
   title     = {{SimAuthor}: Harnessing Foundation Models for Persistent Scientific Simulator Authoring},
   author    = {Wang, Yishan and Piao, Ran and Funk, Mathias and Saeed, Aaqib},
   booktitle = {International Conference on Learning Representations (ICLR)},

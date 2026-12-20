@@ -288,7 +288,7 @@ table.lim td:last-child { font-family: var(--f-mono); }
 .lqt .tree .lin { stroke: var(--fg); stroke-width: 2.5; } .lqt .tree .lin-dot { fill: var(--fg); }
 .lqt .tree .cur { fill: #fff; stroke: var(--fg); stroke-width: 3; } .lqt .tree .ax { stroke: #bbb; stroke-width: 1; }
 .lqt .tree text { font-size: 17px; fill: #999; font-family: var(--f-mono); }
-.lqt .tree line.ghost { stroke: #f1f3f6; stroke-width: 1; } .lqt .tree circle.ghost { fill: #e9edf2; }
+.lqt .tree line.ghost { stroke: #e6e9ee; stroke-width: 1; } .lqt .tree circle.ghost { fill: #d5dbe3; }
 .lqt-nav { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px; margin: 10px 0 14px; }
 .lqt-nav .btn:disabled { opacity: .35; cursor: default; }
 .lqt .step-head { font-weight: 600; font-size: 1rem; text-align: center; }
@@ -303,3 +303,5 @@ table.lim td:last-child { font-family: var(--f-mono); }
 .lqt .libs span { display: block; font-size: .8rem; color: #888; padding: 2px 0; } .lqt .libs span.new { color: var(--fg); font-weight: 600; } .lqt .libs span.new::before { content: "+ "; }
 .lqt .muted { color: var(--muted); }
 @media (max-width: 640px) { .lqt .tree-bottom { grid-template-columns: 1fr; } }
+
+pre.term.cite { white-space: pre-wrap; word-break: break-word; }

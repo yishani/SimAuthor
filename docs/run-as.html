@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>SimAuthor: one run, up close</title>
+<title>SimAuthor: two runs, up close</title>
 <meta name="description" content="SimAuthor has a foundation model write a scientific simulator as plain code, run it, compare its output with real recordings and revise it.">
 <meta property="og:title" content="SimAuthor: from some recordings to a simulator you can read and run">
 <meta property="og:description" content="A foundation model writes a scientific simulator as plain code, runs it, compares it with real recordings and revises it.">
@@ -15,15 +15,15 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@1,6..72,300;1,6..72,400&display=swap">
 <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="site.css?v=18">
+<link rel="stylesheet" href="site.css?v=19">
 </head>
 <body>
 <main class="post">
   <p class="back"><a href="index.html#how">← SimAuthor</a></p>
-  <h1 class="sub-h1">One run, up close</h1>
+  <h1 class="sub-h1">Two runs, up close</h1>
   <p>Two real runs from the paper, each 100 attempts from a few dozen recordings and the condition name.</p>
   <h2>A long QT run, 100 attempts</h2>
-  <p>Long QT syndrome: the heart takes too long to recharge between beats, so the T wave of the ECG ends late. Each dot is one simulator, higher is closer to real patients, and the dark line is the path to the best one. Step through it to see what the feedback said, what the model changed and what it kept.</p>
+  <p>Long QT syndrome: the heart takes too long to recharge between beats, so the T wave of the ECG ends late. Each dot is one simulator, higher is closer to the real recordings, and the dark line is the path to the best one. Step through it to see what the feedback said, what the model changed and what it kept.</p>
   <div class="lqt">
     <svg class="tree" id="tree-svg" viewBox="0 0 1100 215"></svg>
     <div class="lqt-nav"><button class="btn" id="lqt-prev" aria-label="Previous step">←</button><span class="step-head" id="tree-head"></span><button class="btn" id="lqt-next" aria-label="Next step">→</button></div>
@@ -151,7 +151,8 @@ function drawTree(step) {
 (() => { let st = +(new URLSearchParams(location.search).get('step') || 0); const n = EDITS.length;
   const go = d => { st = Math.max(0, Math.min(n - 1, st + d)); drawTree(st);
     document.getElementById('lqt-prev').disabled = st === 0; document.getElementById('lqt-next').disabled = st === n - 1; };
-  document.getElementById('lqt-prev').onclick = () => go(-1); document.getElementById('lqt-next').onclick = () => go(1); go(0); })();
+  document.getElementById('lqt-prev').onclick = () => go(-1); document.getElementById('lqt-next').onclick = () => go(1);
+  addEventListener('keydown', e => { if (e.key === 'ArrowLeft') go(-1); if (e.key === 'ArrowRight') go(1); }); go(0); })();
 </script>
 <script>
 (() => {
