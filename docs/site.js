@@ -79,3 +79,24 @@ addEventListener("scroll", spy, { passive: true }); spy();
   }).catch((e) => console.error("curves", e));
 })();
 
+
+/* One run, up close: play a step; run the final program again */
+(() => {
+  const au = new Audio();
+  document.querySelectorAll('.step').forEach(b => b.addEventListener('click', () => {
+    const on = b.classList.contains('on') && !au.paused;
+    document.querySelectorAll('.step').forEach(x => x.classList.remove('on'));
+    au.pause(); if (on) return;
+    b.classList.add('on'); au.src = b.dataset.src; au.currentTime = 0; au.play();
+  }));
+  au.addEventListener('ended', () => document.querySelectorAll('.step').forEach(x => x.classList.remove('on')));
+  const btn = document.getElementById('rerun-btn'); if (!btn || !window.RERUN) return;
+  let k = 0;
+  btn.addEventListener('click', () => {
+    k = (k + 1) % window.RERUN.length;
+    document.getElementById('rerun-path').setAttribute('d', window.RERUN[k]);
+    document.getElementById('rerun-n').textContent = `recording ${k + 1} of ${window.RERUN.length}`;
+    document.querySelectorAll('.step').forEach(x => x.classList.remove('on'));
+    au.src = `media/blog/as_run_${k}.mp3`; au.currentTime = 0; au.play();
+  });
+})();

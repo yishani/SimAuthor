@@ -235,3 +235,29 @@ details.more .tool { --full-w: min(1080px, calc(100vw - 32px)); width: var(--ful
 .whyfigs .beat-l { position: relative; height: 14px; margin-top: 2px; }
 .whyfigs .beat-l span { position: absolute; transform: translateX(-50%); font-family: var(--f-mono); font-size: .62rem; color: var(--muted); }
 @media (max-width: 640px) { .whyfigs { grid-template-columns: 1fr; } }
+
+/* One run, up close */
+.runsteps { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin: 18px 0 8px; padding: 0; }
+.step { all: unset; cursor: pointer; display: grid; grid-template-rows: 46px auto auto auto; align-content: start; gap: 4px; padding: 8px; border-radius: 8px; background: var(--bg-2); }
+.step:hover, .step.on { outline: 1.5px solid var(--accent); }
+.step .sbar { display: flex; align-items: flex-end; height: 46px; }
+.step .sbar i { display: block; width: 100%; background: var(--fg-2); border-radius: 2px 2px 0 0; }
+.step.on .sbar i { background: var(--accent); }
+.step img { width: 100%; height: 34px; object-fit: cover; border-radius: 3px; }
+.step .sc { font-family: var(--f-mono); font-size: .78rem; color: var(--fg); }
+.step .at { font-family: var(--f-mono); font-size: .66rem; color: var(--muted); }
+.step .lb { font-size: .7rem; line-height: 1.3; color: var(--fg-2); }
+.r2e { display: grid; grid-template-columns: 1fr 22px 1.25fr; align-items: stretch; gap: 8px; margin: 14px 0 8px; }
+.r2e-col { background: var(--bg-2); border-radius: 8px; padding: 10px 12px; min-width: 0; }
+.r2e-h { display: block; font-size: .74rem; font-weight: 600; color: var(--fg-2); margin-bottom: 6px; }
+.r2e-h b { font-family: var(--f-mono); font-weight: 500; color: var(--muted); margin-left: 6px; }
+.r2e pre { margin: 0; font-family: var(--f-mono); font-size: .64rem; line-height: 1.55; color: var(--fg-2); white-space: pre-wrap; background: none; padding: 0; }
+.r2e em { font-style: normal; color: var(--fg); font-weight: 600; }
+.r2e del { text-decoration: none; color: var(--muted); }
+.r2e ins { text-decoration: none; color: var(--accent); }
+.r2e-arrow { align-self: center; color: var(--accent); text-align: center; }
+.rerun { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 14px; background: var(--bg-2); border-radius: 8px; padding: 12px 14px; margin: 14px 0 6px; }
+.rerun svg { width: 100%; height: 46px; display: block; }
+.rerun path { fill: var(--fg-2); }
+.rerun .cap { margin: 0; font-family: var(--f-mono); font-size: .7rem; }
+@media (max-width: 640px) { .runsteps { grid-template-columns: repeat(3, 1fr); } .r2e { grid-template-columns: 1fr; } .r2e-arrow { transform: rotate(90deg); } }
