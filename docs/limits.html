@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>SimAuthor: limits and future directions</title>
+<title>SimAuthor: limits and open questions</title>
 <meta name="description" content="SimAuthor has a foundation model write a scientific simulator as plain code, run it, compare its output with real recordings and revise it.">
 <meta property="og:title" content="SimAuthor: from some recordings to a simulator you can read and run">
 <meta property="og:description" content="A foundation model writes a scientific simulator as plain code, runs it, compares it with real recordings and revises it.">
@@ -20,8 +20,8 @@
 <body>
 <main class="post">
   <p class="back"><a href="index.html#limits">← SimAuthor</a></p>
-  <h1 class="sub-h1">Limits and future directions</h1>
-  <p class="lede">What SimAuthor does not yet show, with the evidence behind each point, and where we think it could go next. Details are in the <a href="https://arxiv.org/abs/2610.06257">paper</a>.</p>
+  <h1 class="sub-h1">Limits and open questions</h1>
+  <p class="lede">What SimAuthor does not yet show, with the evidence behind each point. Details are in the <a href="https://arxiv.org/abs/2610.06257">paper</a>.</p>
 
   <h2>Close to the recordings is not the same as correct</h2>
   <p>The search optimises one thing: how closely the simulated signals match the real recordings as a distribution, under a chosen evaluator. A high score therefore does not establish physiological or mechanistic fidelity. The simulators also improve on held-out recordings and under pretrained encoders they were never scored with, and on long QT and atrial fibrillation they come out comparable to expert-built simulators on clinical features no evaluator computes. These are encouraging signs, not validation.</p>
@@ -52,11 +52,8 @@
   <h2>Scope</h2>
   <p>All tasks are one- or two-channel biomedical signals: heart and lung sounds, PPG and ECG, six conditions in the main study. Whether the approach carries to multivariate systems or to other fields is open. All data are public, de-identified research datasets; no recordings are redistributed, and we make no clinical claims. Generated programs run on your machine without a sandbox, so run SimAuthor in an environment you are comfortable with.</p>
 
-  <h2>Future directions</h2>
-  <p>Once a simulator is shown to be faithful, its explicit variables open uses beyond matching a distribution. Set forward, they could produce targeted data for rare conditions or chosen parameter regimes. Run in reverse, they could infer the parameters or mechanisms behind a given recording, linking authored simulators to simulation-based inference. Calibrated to one person and then perturbed, the same simulator could show how a change in a mechanism or an intervention would alter the recorded signal, a possible route toward digital twins. Getting there needs evaluators that reward mechanism rather than only resemblance, and validation beyond the score.</p>
-
   <h2>Discussion</h2>
-  <p>Questions, a case we missed, or a direction you would like to see? Comment below with your GitHub account.</p>
+  <p>Questions, or a case we missed? Comment below with your GitHub account.</p>
   <div class="giscus-wrap"><script src="https://giscus.app/client.js"
     data-repo="yishani/SimAuthor" data-repo-id="R_kgDOU90Qaw"
     data-category="Announcements" data-category-id="DIC_kwDOU90Qa84DN9Yw"
