@@ -261,3 +261,11 @@ details.more .tool { --full-w: min(1080px, calc(100vw - 32px)); width: var(--ful
 .rerun path { fill: var(--fg-2); }
 .rerun .cap { margin: 0; font-family: var(--f-mono); font-size: .7rem; }
 @media (max-width: 640px) { .runsteps { grid-template-columns: repeat(3, 1fr); } .r2e { grid-template-columns: 1fr; } .r2e-arrow { transform: rotate(90deg); } }
+
+/* limits page */
+.back { font-size: .86rem; margin: 0 0 18px; }
+.sub-h1 { font-size: 2rem; margin: 0 0 12px; }
+table.lim { border-collapse: collapse; font-size: .84rem; margin: 6px 0 18px; }
+table.lim th, table.lim td { text-align: left; padding: 4px 18px 4px 0; border-bottom: 1px solid var(--line); }
+table.lim th { color: var(--muted); font-weight: 500; }
+table.lim td:last-child { font-family: var(--f-mono); }
