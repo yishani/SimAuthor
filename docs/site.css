@@ -227,8 +227,8 @@ details.more .tool { --full-w: min(1080px, calc(100vw - 32px)); width: var(--ful
 .whyfigs .sig { display: grid; grid-template-columns: 34px 1fr; align-items: center; }
 .whyfigs .sig span { font-size: .64rem; font-weight: 600; color: var(--fg-2); }
 .whyfigs .sig svg { height: 22px; margin: 0; }
-.whyfigs .sig path.w { stroke: var(--accent); stroke-width: 1; }
-.whyfigs .sig path.w.fill { fill: var(--accent); opacity: .55; }
+.whyfigs .sig path.w { stroke: var(--fg-2); stroke-width: 1; }
+.whyfigs .sig path.w.fill { fill: #94a3b8; stroke: none; }
 .whyfigs figcaption { font-size: .76rem; line-height: 1.4; margin-top: 6px; }
 .whyfigs figcaption b { color: var(--fg-2); font-weight: 600; }
 @media (max-width: 640px) { .whyfigs { grid-template-columns: 1fr; } }
