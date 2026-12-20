@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SimAuthor: one run, up close</title>
+<meta name="description" content="SimAuthor has a foundation model write a scientific simulator as plain code, run it, compare its output with real recordings and revise it.">
+<meta property="og:title" content="SimAuthor: from some recordings to a simulator you can read and run">
+<meta property="og:description" content="A foundation model writes a scientific simulator as plain code, runs it, compares it with real recordings and revises it.">
+<meta property="og:url" content="https://yishani.github.io/SimAuthor/">
+<meta property="og:image" content="https://yishani.github.io/SimAuthor/media/film/film_poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@1,6..72,300;1,6..72,400&display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="site.css?v=13">
+</head>
+<body>
+<main class="post">
+  <p class="back"><a href="index.html#how">← SimAuthor</a></p>
+  <h1 class="sub-h1">One run, up close</h1>
+  <p>The run that wrote the aortic stenosis simulator: 37 recordings, the condition name and the built-in audio evaluator. These are the versions on the path to the best program, with their scores. Press any of them to listen.</p>
+  <div class="runsteps">
+      <button class="step" data-src="media/blog/as_step_000.mp3" aria-label="Play attempt 0">
+        <span class="sbar"><i style="height:23%"></i></span>
+        <img src="media/blog/as_step_000.png" alt="" loading="lazy">
+        <span class="sc">0.14</span><span class="at">#0</span><span class="lb">First program</span>
+      </button>
+      <button class="step" data-src="media/blog/as_step_020.mp3" aria-label="Play attempt 20">
+        <span class="sbar"><i style="height:24%"></i></span>
+        <img src="media/blog/as_step_020.png" alt="" loading="lazy">
+        <span class="sc">0.14</span><span class="at">#20</span><span class="lb">Pink noise for the turbulent flow</span>
+      </button>
+      <button class="step" data-src="media/blog/as_step_021.mp3" aria-label="Play attempt 21">
+        <span class="sbar"><i style="height:34%"></i></span>
+        <img src="media/blog/as_step_021.png" alt="" loading="lazy">
+        <span class="sc">0.21</span><span class="at">#21</span><span class="lb">Chest-wall low-pass</span>
+      </button>
+      <button class="step" data-src="media/blog/as_step_024.mp3" aria-label="Play attempt 24">
+        <span class="sbar"><i style="height:70%"></i></span>
+        <img src="media/blog/as_step_024.png" alt="" loading="lazy">
+        <span class="sc">0.42</span><span class="at">#24</span><span class="lb">Baseline wander</span>
+      </button>
+      <button class="step" data-src="media/blog/as_step_026.mp3" aria-label="Play attempt 26">
+        <span class="sbar"><i style="height:85%"></i></span>
+        <img src="media/blog/as_step_026.png" alt="" loading="lazy">
+        <span class="sc">0.51</span><span class="at">#26</span><span class="lb">Random component frequencies</span>
+      </button>
+      <button class="step" data-src="media/blog/as_step_031.mp3" aria-label="Play attempt 31">
+        <span class="sbar"><i style="height:93%"></i></span>
+        <img src="media/blog/as_step_031.png" alt="" loading="lazy">
+        <span class="sc">0.56</span><span class="at">#31</span><span class="lb">Lower cut-offs</span>
+      </button>
+  </div>
+
+  <h2>From report to edit</h2>
+  <div class="r2e">
+    <div class="r2e-col"><span class="r2e-h">Report on attempt 21 <b>0.21</b></span>
+<pre>Feature   Overlap   Mean shift
+MFCC-7     0.027    -4.041 σ
+MFCC-8     0.027    -3.976 σ
+<em>ZCR        0.000    +9.632 σ</em>
+
+Worst overlap: ZCR (overlap = 0.000).</pre></div>
+    <div class="r2e-arrow" aria-hidden="true">→</div>
+    <div class="r2e-col"><span class="r2e-h">Edit, attempt 24 <b>0.42</b></span>
+<pre><del>- sos = signal.butter(2, [150, 500], ...)</del>
+<ins>+ # lowered to 120-400 Hz to reduce excessive ZCR</ins>
+<ins>+ sos = signal.butter(2, [120, 400], ...)</ins>
+<ins>+ # Baseline wander (very low frequency, &lt; 5 Hz)</ins>
+<ins>+ # to pull signal away from zero</ins>
+<ins>+ wander = signal.sosfiltfilt(sos_wander, white)</ins></pre></div>
+  </div>
+  <p class="cap">The report said the zero-crossing rate was far above the recordings. The next edit lowered the murmur's band and added slow baseline wander, and the model's own comments say why. The score doubled. Part of that gain comes from satisfying the evaluator rather than from physiology; because the simulator is code, that is easy to see.</p>
+
+  <p class="back"><a href="index.html#how">← Back to How it works</a></p>
+</main>
+<script>
+(() => {
+  const au = new Audio();
+  document.querySelectorAll('.step').forEach(b => b.addEventListener('click', () => {
+    const on = b.classList.contains('on') && !au.paused;
+    document.querySelectorAll('.step').forEach(x => x.classList.remove('on'));
+    au.pause(); if (on) return;
+    b.classList.add('on'); au.src = b.dataset.src; au.currentTime = 0; au.play();
+  }));
+  au.addEventListener('ended', () => document.querySelectorAll('.step').forEach(x => x.classList.remove('on')));
+})();
+</script>
+</body>
+</html>
