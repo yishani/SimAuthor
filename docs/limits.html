@@ -21,28 +21,39 @@
 <main class="post">
   <p class="back"><a href="index.html#limits">← SimAuthor</a></p>
   <h1 class="sub-h1">Limits and open questions</h1>
-  <p class="lede">What SimAuthor does not yet show. Details are in the <a href="https://arxiv.org/abs/2610.06257">paper</a>.</p>
+  <p class="lede">What SimAuthor does not yet show, with the evidence behind each point. Details are in the <a href="https://arxiv.org/abs/2610.06257">paper</a>.</p>
 
-  <h2>Close is not correct</h2>
-  <p>The search optimises how closely the simulated signals match the recordings as a distribution. A high score does not establish physiological fidelity. The gains hold on held-out recordings and unseen encoders, which is encouraging, not validation.</p>
+  <h2>Close to the recordings is not the same as correct</h2>
+  <p>The search optimises one thing: how closely the simulated signals match the real recordings as a distribution, under a chosen evaluator. A high score therefore does not establish physiological or mechanistic fidelity. The simulators also improve on held-out recordings and under pretrained encoders they were never scored with, and on long QT and atrial fibrillation they come out comparable to expert-built simulators on clinical features no evaluator computes. These are encouraging signs, not validation.</p>
 
   <h2>The evaluator decides what you get</h2>
-  <p>The model fixes only what the evaluator shows, and takes shortcuts that raise the score. In the <a href="run-as.html">aortic stenosis run</a>, the biggest gain came from baseline wander added to lower the zero-crossing rate. Because the simulator is code, such shortcuts can be found.</p>
+  <p>The model can only fix what the evaluator shows, and it will take a shortcut when one raises the score. In the <a href="index.html#run">aortic stenosis run</a>, the largest gain came from adding slow baseline wander, which the model's own comment says was meant to lower the zero-crossing rate. Because every simulator is code, such shortcuts can be found by reading it. Richer evaluators, with rule-based checks, expert features or tests of mechanism, are the most direct way to ask for more.</p>
 
-  <h2>Unknown signatures</h2>
-  <p>On COVID-19 coughs, the score rose from .234 to .666, but the simulator scores almost as well against COVID-negative coughs (.641): it learned what a cough sounds like, not what COVID-19 does. Conditions that are described but have no simulator fare better: digitalis effect (.280 → .399) and left ventricular aneurysm (.208 → .509).</p>
+  <h2>When the signature of a condition is unknown</h2>
+  <p>On COVID-19 cough recordings, where no distinctive acoustic signature is established, the score rose from .234 to .666. But the final simulator scores almost as well against COVID-negative coughs (.641), and the evaluator does not clearly separate real positive from negative coughs. The search learned what a cough sounds like, not what COVID-19 does to it. Distributional improvement alone does not establish a condition-specific simulator.</p>
+  <p>Conditions that are clinically described but have no existing simulator are more promising. On digitalis effect and left ventricular aneurysm (ECG), the score rose from .280 to .399 and from .208 to .509, and the simulators refine the described features (a scooped ST depression; a persistent ST elevation). Their clinical fidelity is not yet validated.</p>
 
   <h2>No explicit dynamics yet</h2>
-  <p>None of the 1,812 programs in the main runs integrates a differential equation; the simulators place waveforms directly in time. Code can express ODEs, but an evaluator would have to reward mechanism for the search to prefer them.</p>
+  <p>We audited all 1,812 programs written in the 18 main runs for dynamical components. None integrates an explicit differential equation, even where the model's own notes recommend one (the McSharry ECG model). The final simulators place waveforms directly in time, with simpler mechanistic pieces: a closed-form solution of ventricular filling in all three AF simulators, a random walk or AR(1) noise process in two, and IIR filters in twelve. Code can express ODEs and PDEs; an evaluator that rewards mechanism, not only resemblance, would be needed to make the search prefer them.</p>
+  <table class="lim">
+    <tr><th>Component</th><th>Final simulators</th></tr>
+    <tr><td>Explicit ODE</td><td>0 / 18</td></tr>
+    <tr><td>Closed-form solution of a linear ODE</td><td>3 / 18</td></tr>
+    <tr><td>Stochastic process</td><td>2 / 18</td></tr>
+    <tr><td>IIR filter</td><td>12 / 18</td></tr>
+  </table>
 
-  <h2>Prior knowledge and model size</h2>
-  <p>Without the model's notes, every task still improves by .19 to .49, so most of the gain comes from feedback. A smaller model (DeepSeek-V4 Flash) authors less reliably, with up to 34 invalid programs in 100.</p>
+  <h2>How much the prior knowledge matters</h2>
+  <p>The first program is written from the condition's name, and the model's notes guide later revisions. Replacing the notes by a one-line stub still improves every task by .19 to .49 over its first program, so most of the gain comes from feedback on the generated signals. The notes help most where the target is specific: the adventitious sounds of COPD, the pulse rhythm of AF and the repolarisation of long QT.</p>
+
+  <h2>Smaller models author less reliably</h2>
+  <p>DeepSeek-V4 Pro performs comparably to Gemini 3.1 Pro. The smaller DeepSeek-V4 Flash ends well below both on long QT (median .423 against .568 and .598) and wrote up to 34 invalid programs out of 100 on VSD, which shrinks the effective budget. Every run still improved on its first program.</p>
 
   <h2>Scope</h2>
-  <p>One- and two-channel biomedical signals, six conditions. Public, de-identified data; no recordings redistributed; no clinical claims. Generated code runs without a sandbox.</p>
+  <p>All tasks are one- or two-channel biomedical signals: heart and lung sounds, PPG and ECG, six conditions in the main study. Whether the approach carries to multivariate systems or to other fields is open. All data are public, de-identified research datasets; no recordings are redistributed, and we make no clinical claims. Generated programs run on your machine without a sandbox, so run SimAuthor in an environment you are comfortable with.</p>
 
   <h2>Discussion</h2>
-  <p>Questions, or a case we missed? Comment below.</p>
+  <p>Questions, or a case we missed? Comment below with your GitHub account.</p>
   <div class="giscus-wrap"><script src="https://giscus.app/client.js"
     data-repo="yishani/SimAuthor" data-repo-id="R_kgDOU90Qaw"
     data-category="Announcements" data-category-id="DIC_kwDOU90Qa84DN9Yw"
