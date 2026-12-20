@@ -187,26 +187,13 @@ Worst overlap: ZCR (overlap = 0.000).</pre></div>
   <p>For the two ECG conditions, a classifier is trained on real ECGs, then again with 300 simulated patients added. On data from another hospital, AUPRC rises from 0.63 to 0.75 for long QT and from 0.69 to 0.80 for WPW, more than with conventional or tuned augmentation, while results on the same hospital's data are preserved. The classifier and the search share the same ECG encoder, so this shows task-aligned usefulness, not independence from the evaluator or clinical validity.</p>
 
   <h2 id="use">Use it on your problem</h2>
-  <p>A run takes a few commands and no training or GPU. You need four things:</p>
+  <p>No training, no GPU. You need four things:</p>
   <div class="needs">
     <div><b>Recordings</b><span>A few dozen of one condition. They are only compared with, never trained on.</span></div>
     <div><b>An evaluator</b><span>What “close to real” means for your signal. Audio is built in; anything else is one Python file.</span></div>
     <div><b>A model</b><span>Gemini, DeepSeek or any OpenAI-compatible API.</span></div>
     <div><b>Your starting point <i>(optional)</i></b><span>Your notes on the condition, or an existing simulator to improve.</span></div>
   </div>
-<pre class="term">pip install -e ".[audio,llm]"        # in a clone of the repository
-export GEMINI_API_KEY="your-key"
-simauthor run --condition "Mitral regurgitation" --ref data/my_condition \
-    --evaluator audio --out runs/my_condition --quick
-simauthor generate runs/my_condition -n 10      # new recordings from the best program</pre>
-
-  <h3>The evaluator is what you ask for</h3>
-  <p>It returns a score, which decides what the search revises, and a report of what differs, which tells the model how. The search optimises nothing else, so what it measures is what you get. Audio is built in; for another signal, or another idea of close, write one class.</p>
-<pre class="term">from simauthor import Evaluator, Feedback
-
-class MyEvaluator(Evaluator):
-    def analyze(self, reference_dir, generated_dir):
-        return Feedback(score, report)   # how close, and what differs</pre>
   <p class="links cta-links">
     <a class="btn primary" href="https://github.com/yishani/SimAuthor">Explore the code</a>
   </p>
