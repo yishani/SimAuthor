@@ -269,3 +269,6 @@ table.lim { border-collapse: collapse; font-size: .84rem; margin: 6px 0 18px; }
 table.lim th, table.lim td { text-align: left; padding: 4px 18px 4px 0; border-bottom: 1px solid var(--line); }
 table.lim th { color: var(--muted); font-weight: 500; }
 table.lim td:last-child { font-family: var(--f-mono); }
+
+/* discussion */
+.giscus-wrap { margin: 14px 0 8px; min-height: 120px; }
