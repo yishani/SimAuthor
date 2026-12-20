@@ -256,10 +256,6 @@ details.more .tool { --full-w: min(1080px, calc(100vw - 32px)); width: var(--ful
 .r2e del { text-decoration: none; color: var(--muted); }
 .r2e ins { text-decoration: none; color: var(--accent); }
 .r2e-arrow { align-self: center; color: var(--accent); text-align: center; }
-.rerun { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 14px; background: var(--bg-2); border-radius: 8px; padding: 12px 14px; margin: 14px 0 6px; }
-.rerun svg { width: 100%; height: 46px; display: block; }
-.rerun path { fill: var(--fg-2); }
-.rerun .cap { margin: 0; font-family: var(--f-mono); font-size: .7rem; }
 @media (max-width: 640px) { .runsteps { grid-template-columns: repeat(3, 1fr); } .r2e { grid-template-columns: 1fr; } .r2e-arrow { transform: rotate(90deg); } }
 
 /* limits page */
