@@ -46,7 +46,7 @@
     <p class="lede">SimAuthor is a harness that lets a foundation model author scientific simulators. The model writes a simulator as code, and SimAuthor keeps revising it against a few dozen real recordings. The result is a program you can read and run.</p>
     <p class="authors"><a href="https://yishani.github.io/">Yishan Wang</a>, Ran Piao, <a href="https://mathias-funk.com/">Mathias Funk</a>, <a href="https://aqibsaeed.github.io/">Aaqib Saeed</a><br><span>Eindhoven University of Technology</span></p>
     <p class="links">
-      <a class="btn" href="https://openreview.net/forum?id=qxPLi2aZH7">Paper</a>
+      <a class="btn" href="https://arxiv.org/abs/2610.06257">Paper</a>
       <a class="btn" href="https://github.com/yishani/SimAuthor">Code</a>
       <a class="btn" data-contact href="#use">Contact</a>
     </p>
@@ -175,7 +175,7 @@ Worst overlap: ZCR (overlap = 0.000).</pre></div>
 
 
   <h2 id="results">Evaluation</h2>
-  <p>The evaluator is the only thing SimAuthor optimises: whatever it measures, the model will chase, and whatever it misses, the model will not fix. Ours rewards <i>distribution match</i>, how closely the set of simulated signals overlaps the set of real recordings. It is a simple, general choice, and also what most limits the simulators. Richer evaluators could reward clinical features, physiological constraints or mechanism itself, for example the response to an intervention. The evaluator is a separate file, so changing what SimAuthor aims for does not mean changing SimAuthor. Full results are in the <a href="https://openreview.net/forum?id=qxPLi2aZH7">paper</a>.</p>
+  <p>The evaluator is the only thing SimAuthor optimises: whatever it measures, the model will chase, and whatever it misses, the model will not fix. Ours rewards <i>distribution match</i>, how closely the set of simulated signals overlaps the set of real recordings. It is a simple, general choice, and also what most limits the simulators. Richer evaluators could reward clinical features, physiological constraints or mechanism itself, for example the response to an intervention. The evaluator is a separate file, so changing what SimAuthor aims for does not mean changing SimAuthor. Full results are in the <a href="https://arxiv.org/abs/2610.06257">paper</a>.</p>
 
   <h3>Intrinsic: does it reach a better score?</h3>
   <p>With 100 attempts per run and three seeds, SimAuthor reaches the best final score on five of six tasks; on AF, a textual-strategy baseline is higher. Against score-only search, which revisits programs by the same rule but shows the model only the score, it is higher on all six, so the gain comes from what the model is shown. It uses about 3.8 times the tokens of 100 independent samples, yet 380 token-matched samples still fall short.</p>
