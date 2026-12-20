@@ -218,9 +218,11 @@ class Authoring:
 def author(out: str, condition: str, ref_dir: str, evaluator, client, attempts: int = 20, *,
            num_samples: int = 100, blueprint_text: str = None, no_blueprint: bool = False,
            c_puct: float = 0.25, min_delta: float = 0.02, web_search: bool = False) -> dict:
-    """Everything `simauthor run` does: blueprint and S(0) in out/initialization, the search in out/run.
+    """The authoring `simauthor run` performs: blueprint and S(0) in out/initialization, the search in out/run.
 
-    Calling it again continues where it stopped (the run's own settings must stay the same).
+    Calling it again continues where it stopped (the run's own settings must stay the same). Unlike the
+    CLI it writes no run_config.json, so `simauthor run --resume` cannot continue it, and token use stays
+    in client.usage.
 
         from simauthor import author, create_client, load_evaluator
         author("runs/as", "Aortic stenosis", "my_wavs/", load_evaluator("audio"), create_client("deepseek-v4-pro"))

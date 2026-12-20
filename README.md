@@ -185,7 +185,7 @@ of model calls and tokens; `runs/<name>/run/usage.json` keeps the running total.
 simauthor check --ref data/my_condition --evaluator audio
 ```
 
-It scores two halves of your recordings against each other (this should be
+It needs at least 6 recordings. It scores two halves of your recordings against each other (this should be
 high, and is roughly the best any simulator can reach on your data) and your
 recordings against a plain sine wave (this should be low). If the two are
 close, the evaluator cannot tell good programs from bad ones on this data, and
@@ -210,7 +210,7 @@ simauthor run --condition "..." --ref data/my_condition --evaluator audio --out 
 
 | Option | Default | Meaning |
 |---|---|---|
-| `--model NAME` | `gemini-3.1-pro-preview` | The model that writes the code. See [Model and API key](#model-and-api-key). |
+| `--model NAME` | `gemini-3.1-pro-preview` | The model that writes the code. See [step 2](#2-choose-a-model-and-add-its-key). |
 | `--iterations N` | 100, or 20 with `--quick` | Total attempts for the run. When resuming, it counts the attempts already made, so `--iterations 50` on a 20-attempt run adds 30. |
 | `--num-samples N` | 100 | Recordings each program writes every time it is scored. More gives steadier scores and slower attempts. Not the number of attempts. |
 | `--blueprint FILE` | none | A markdown file with your own notes on the condition, used in place of the notes the model writes. |
@@ -251,7 +251,7 @@ runs/my_condition/
   run/
     candidates/script_NNN.py      every program, exactly as it ran
     tree.json                     score, report, parent and visits of each program
-    mechanism_library.json        edits that helped, as named mechanisms
+    mechanism_library.json        edits that helped, as named mechanisms (once one has)
     generated/                    the latest program's recordings
     visual/node_NNN.png           the comparison figure the model saw
     logs/                         every prompt and reply
@@ -282,6 +282,8 @@ simauthor run --resume runs/my_condition --iterations 50
 This continues the same run, with its settings, up to 50 attempts in total.
 In the paper's 18 runs, the median run had made 77% of its final improvement by
 attempt 20 and 97% by attempt 50, though a few runs kept improving late.
+Long stretches without a better program are normal: in the aortic stenosis
+example, attempts 1 to 19 all scored below the first program.
 
 ## Your own signal or evaluator
 
@@ -416,7 +418,9 @@ the paper's appendix.
 maps each part of the method to the file that implements it, and says what to
 change for a different selection rule, different prompts or a different memory.
 
-**Call it from Python.** `author()` does everything `simauthor run` does:
+**Call it from Python.** `author()` runs the same authoring as `simauthor run`. A run started this way
+is continued by calling `author()` again with the same arguments, not with `--resume`, and its
+token use is in `client.usage` rather than `usage.json`:
 
 ```python
 from simauthor import author, load_evaluator, create_client
@@ -437,7 +441,7 @@ files in the stated format). This was not evaluated in the paper.
 a markdown file and pass `--blueprint notes.md`; it replaces the notes the
 model writes and is shown to the model at every edit.
 
-**Run the tests.** `pytest` runs the offline tests in about 30 seconds, with no
+**Run the tests.** `pytest` runs the offline tests in under a minute, with no
 key. Use it after changing the code.
 
 ## Repository layout
