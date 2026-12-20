@@ -187,33 +187,26 @@ Worst overlap: ZCR (overlap = 0.000).</pre></div>
   <p>For the two ECG conditions, a classifier is trained on real ECGs, then again with 300 simulated patients added. On data from another hospital, AUPRC rises from 0.63 to 0.75 for long QT and from 0.69 to 0.80 for WPW, more than with conventional or tuned augmentation, while results on the same hospital's data are preserved. The classifier and the search share the same ECG encoder, so this shows task-aligned usefulness, not independence from the evaluator or clinical validity.</p>
 
   <h2 id="use">Use it on your problem</h2>
-  <p>The code is open. To author a simulator for your own condition, you need four things:</p>
+  <p>A run takes a few commands and no training or GPU. You need four things:</p>
   <div class="needs">
     <div><b>Recordings</b><span>A few dozen of one condition. They are only compared with, never trained on.</span></div>
     <div><b>An evaluator</b><span>What “close to real” means for your signal. Audio is built in; anything else is one Python file.</span></div>
-    <div><b>A model</b><span>Gemini, DeepSeek or any OpenAI-compatible API. No training, no GPU.</span></div>
+    <div><b>A model</b><span>Gemini, DeepSeek or any OpenAI-compatible API.</span></div>
     <div><b>Your starting point <i>(optional)</i></b><span>Your notes on the condition, or an existing simulator to improve.</span></div>
   </div>
-  <h3>Run it</h3>
-<pre class="term">git clone https://github.com/yishani/SimAuthor &amp;&amp; cd SimAuthor
-pip install -e ".[audio,llm]"
+<pre class="term">pip install -e ".[audio,llm]"        # in a clone of the repository
 export GEMINI_API_KEY="your-key"
 simauthor run --condition "Mitral regurgitation" --ref data/my_condition \
     --evaluator audio --out runs/my_condition --quick
-simauthor generate runs/my_condition -n 10 --out samples/my_condition</pre>
-  <p><code>data/my_condition</code> is a folder of recordings of one condition, and <code>--condition</code> says in plain words what they show. <code>--quick</code> stops after 20 attempts; the run ends by naming the best program, which <code>generate</code> runs to write new recordings.</p>
+simauthor generate runs/my_condition -n 10      # new recordings from the best program</pre>
 
-  <h3>Write your own evaluator</h3>
-  <p>The evaluator is where you say what you want. It compares a folder of real recordings with a folder of simulator outputs and returns two things: a score in [0, 1], which decides what the search revises, and a short report of what differs, which tells the model how. The built-in audio evaluator compares the distributions of 13 MFCCs and the zero-crossing rate, but closeness can be measured in many ways: hand-picked features, embeddings from a pretrained encoder, timing and rhythm, or rule-based checks such as “the murmur lies between S1 and S2”.</p>
+  <h3>The evaluator is what you ask for</h3>
+  <p>It returns a score, which decides what the search revises, and a report of what differs, which tells the model how. The search optimises nothing else, so what it measures is what you get. Audio is built in; for another signal, or another idea of close, write one class.</p>
 <pre class="term">from simauthor import Evaluator, Feedback
 
 class MyEvaluator(Evaluator):
-    contract = "- Write {num_samples} recordings to `{output_dir}/` ..."   # what the simulator must output
-
     def analyze(self, reference_dir, generated_dir):
-        ...                                   # compare the two folders
-        return Feedback(score, report)        # a number in [0, 1], and what differs</pre>
-  <p>Check it on your data before a run with <code>simauthor check --ref data/my_condition --evaluator my_evaluator.py</code>: real against real should score high, real against a plain sine low. A <a href="https://github.com/yishani/SimAuthor/blob/main/simauthor/evaluators/template.py">template</a> and a <a href="https://github.com/yishani/SimAuthor/blob/main/simauthor/evaluators/README.md">guide</a> are in the repository, and the paper's ECG and PPG evaluators are examples to adapt.</p>
+        return Feedback(score, report)   # how close, and what differs</pre>
   <p class="links cta-links">
     <a class="btn primary" href="https://github.com/yishani/SimAuthor">Explore the code</a>
   </p>
