@@ -469,11 +469,11 @@ MIT License: see [LICENSE](LICENSE). If you use SimAuthor, please cite the
 paper ([CITATION.cff](CITATION.cff)):
 
 ```bibtex
-@inproceedings{wang2027simauthor,
-  title     = {{SimAuthor}: Harnessing Foundation Models for Persistent Scientific Simulator Authoring},
-  author    = {Wang, Yishan and Piao, Ran and Funk, Mathias and Saeed, Aaqib},
-  booktitle = {International Conference on Learning Representations (ICLR)},
-  year      = {2027},
-  url       = {https://openreview.net/forum?id=qxPLi2aZH7}
+@article{wang2026simauthor,
+  title   = {{SimAuthor}: Harnessing Foundation Models for Persistent Scientific Simulator Authoring},
+  author  = {Wang, Yishan and Piao, Ran and Funk, Mathias and Saeed, Aaqib},
+  journal = {arXiv preprint arXiv:2610.06257},
+  year    = {2026},
+  url     = {https://arxiv.org/abs/2610.06257}
 }
 ```

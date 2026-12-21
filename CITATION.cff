@@ -13,7 +13,7 @@ authors:
 repository-code: "https://github.com/yishani/SimAuthor"
 license: MIT
 preferred-citation:
-  type: conference-paper
+  type: article
   title: "SimAuthor: Harnessing Foundation Models for Persistent Scientific Simulator Authoring"
   authors:
     - family-names: Wang
@@ -24,6 +24,9 @@ preferred-citation:
       given-names: Mathias
     - family-names: Saeed
       given-names: Aaqib
-  collection-title: "International Conference on Learning Representations (ICLR)"
-  year: 2027
-  url: "https://openreview.net/forum?id=qxPLi2aZH7"
+  journal: "arXiv preprint arXiv:2610.06257"
+  year: 2026
+  url: "https://arxiv.org/abs/2610.06257"
+  identifiers:
+    - type: other
+      value: "arXiv:2610.06257"
