@@ -7,7 +7,7 @@
 
 # SimAuthor
 
-**From some recordings to a simulator you can read and run.**
+**From a few dozen recordings to a simulator you can read and run.**
 
 [![ICLR 2027](https://img.shields.io/badge/ICLR-2027-4b44ce.svg)](https://openreview.net/forum?id=qxPLi2aZH7)
 [![arXiv](https://img.shields.io/badge/arXiv-2610.06257-b31b1b.svg)](https://arxiv.org/abs/2610.06257)

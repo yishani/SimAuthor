@@ -1,4 +1,4 @@
-"""SimAuthor: from some recordings to a simulator you can read and run.
+"""SimAuthor: from a few dozen recordings to a simulator you can read and run.
 
 An LLM writes a simulator program, SimAuthor runs it and compares its outputs
 with real recordings, and the LLM revises it. `author()` does all of this in

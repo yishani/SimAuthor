@@ -256,7 +256,7 @@ def cmd_check(args):
 # ── parser ───────────────────────────────────────────────────────────────
 
 def build_parser():
-    ap = argparse.ArgumentParser(prog="simauthor", description="SimAuthor: from some recordings to a simulator "
+    ap = argparse.ArgumentParser(prog="simauthor", description="SimAuthor: from a few dozen recordings to a simulator "
                                                                "you can read and run.")
     sub = ap.add_subparsers(dest="command", required=True)
     evaluator = dict(metavar="NAME|FILE.py", help="what 'close to real' means: a built-in evaluator (audio) "
