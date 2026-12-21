@@ -1,9 +1,9 @@
 /* SimAuthor project page: contact link, contents, example cards with their simulators, preview switches. */
 (() => {
 "use strict";
-// Set this to the Google Form once it exists; until then the Contact links go to the "Use it" section.
-const CONTACT_URL = "";
-if (CONTACT_URL) document.querySelectorAll("[data-contact]").forEach((a) => { a.href = CONTACT_URL; a.target = "_blank"; a.rel = "noopener"; });
+// The Contact button opens an email; the address is assembled here so it is not in the page's HTML.
+const CONTACT_URL = "mailto:" + ["y.wang18", "tue.nl"].join("@") + "?subject=SimAuthor";
+document.querySelectorAll("[data-contact]").forEach((a) => { a.href = CONTACT_URL; });
 const esc = (s) => String(s).replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
 
 /* Examples: one card per task. A card drives the comparison (app.js #hero-task) and shows the final program. */
