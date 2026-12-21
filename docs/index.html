@@ -56,7 +56,7 @@
   </figure>
 
   <h2 id="why">Why a simulator</h2>
-  <p>Scientists explain a signal by proposing a mechanism that could produce it; a simulator is that proposal written so it runs. Today simulators are hand-built by experts, one condition at a time, or replaced by learned generators that copy data without saying how it arises. Foundation models know a great deal of science and write code well, which opens a third route. It is harder than most code search: no test defines a correct simulator, only a comparison with a limited set of recordings. Biosignals make this concrete: recordings of rare conditions are scarce (PTB-XL has 118 long-QT ECGs among 21,837).</p>
+  <p>Foundation models now hold a great deal of clinical knowledge (<a href="https://www.nature.com/articles/s41586-023-06291-2">Singhal et al., 2023</a>) and write working code (<a href="https://arxiv.org/abs/2107.03374">Chen et al., 2021</a>). Together, these let a model write an executable simulator: a program that states how a condition produces a signal and generates new signals when it runs. Biosignals need this. Recordings of rare conditions are scarce and heavily imbalanced: PTB-XL has 118 long-QT ECGs among 21,837. Signals that stand in for them must be trusted, and a simulator can earn that trust: it is controllable, so you can ask for exactly the cases that are missing, and inspectable, so you can check how each one was made.</p>
 
   <h3>Why code</h3>
   <p>Code is becoming a common medium for what models produce, from images, text and sound (<a href="https://github.com/QwenLM/Qwen-SVG">Qwen-SVG</a>) to scientific equations (<a href="https://arxiv.org/abs/2404.18400">LLM-SR</a>). For a simulator, it offers what a learned generator cannot. A diffusion model can produce realistic signals, but its knowledge sits in its weights, where no one can read or edit it, and it needs many recordings to train. In SimAuthor, code is where the model's knowledge meets the data: what the model knows about a condition becomes explicit assumptions in a program, such as which waves occur, what differs between patients and where the noise comes from. When the output disagrees with the recordings, the report says which properties differ, and the next edit changes the part of the program responsible.</p>
@@ -92,7 +92,7 @@
   <figure class="fig">
     <video src="media/film/harness.mp4" poster="media/film/harness_poster.jpg" controls playsinline preload="none"></video>
   </figure>
-  <p>SimAuthor keeps a growing tree of simulators. Each round it picks one, shows the model how its output differs from the recordings, and asks for one focused edit; the new version is run, scored and kept. Five parts make this work:</p>
+  <p>Writing a simulator is harder than most code search: no test defines a correct one, only a comparison with a few dozen real recordings. SimAuthor therefore keeps a growing tree of simulators. Each round it picks one, shows the model how its output differs from the recordings, and asks for one focused edit; the new version is run, scored and kept. Five parts make this work:</p>
   <ul class="parts">
     <li><b>Blueprint</b> the model's own notes on the condition, written once before the search.</li>
     <li><b>Evaluator</b> a score of how close the output is, and a report of what differs.</li>
